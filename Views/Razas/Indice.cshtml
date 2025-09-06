@@ -1,0 +1,42 @@
+﻿@model RazasPerrosApp.Servicios.PaginaRazas
+@{
+    ViewData["Title"] = "Razas";
+}
+
+<div class="container my-5">
+    <div class="border rounded-4 p-4" style="background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+        <h1 class="mb-4" style="color: #4B0082; font-weight: 700; font-family: 'Segoe UI', sans-serif;">🐾 Razas de Perros</h1>
+
+        <ul class="list-unstyled">
+            @foreach (var r in Model.Razas)
+            {
+                <li class="d-flex justify-content-between align-items-center py-2 px-3 mb-2 rounded-3" style="background-color: #ffffff; border: 1px solid #ddd;">
+                    <span style="font-weight: 600; color: #333;">@r.Nombre</span>
+                    <a asp-action="Detalle" asp-route-id="@r.Id" class="btn btn-sm" style="background-color: #4B0082; color: #fff; border-radius: 20px;">Ver</a>
+                </li>
+            }
+        </ul>
+
+        <nav class="d-flex justify-content-between align-items-center mt-4">
+            @if (Model.HayAnterior)
+            {
+                <a asp-action="Indice" asp-route-pag="@(Model.NumeroPagina - 1)" asp-route-tam="@Model.TamanoPagina"
+                   class="btn" style="background-color: #6c757d; color: white; border-radius: 12px;">
+                    « Anterior
+                </a>
+            }
+            else
+            {
+                <span></span>
+            }
+
+            @if (Model.HaySiguiente)
+            {
+                <a asp-action="Indice" asp-route-pag="@(Model.NumeroPagina + 1)" asp-route-tam="@Model.TamanoPagina"
+                   class="btn" style="background-color: #6c757d; color: white; border-radius: 12px;">
+                    Siguiente »
+                </a>
+            }
+        </nav>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@model RazasPerrosApp.Servicios.RazaDetalle
+@{
+    ViewData["Title"] = Model.Nombre;
+}
+
+<div class="container my-5">
+    <a asp-action="Indice" class="btn mb-3" style="background-color: #6c757d; color: white; border-radius: 12px;">
+        ← Volver
+    </a>
+
+    <div class="border rounded-4 p-4" style="background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+        <h2 class="mb-3" style="color: #4B0082; font-weight: 700; font-family: 'Segoe UI', sans-serif;">🐶 @Model.Nombre</h2>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+        {
+            <p style="color: #555; font-size: 1.1rem;">@Model.Descripcion</p>
+        }
+
+        @{
+            var extras = Model.AtributosExtra.Take(3).ToList();
+        }
+
+        @if (extras.Any())
+        {
+            <div class="mt-4">
+                <h5 style="color: #6c757d; font-weight: 600;">✨ Atributos destacados</h5>
+                <ul class="list-unstyled mt-3">
+                    @foreach (var kv in extras)
+                    {
+                        <li class="d-flex justify-content-between align-items-center py-2 px-3 mb-2 rounded-3" style="background-color: #ffffff; border: 1px solid #ddd;">
+                            <span style="font-weight: 600; color: #333;">@kv.Key:</span>
+                            <span style="color: #555;">@kv.Value</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+        else
+        {
+            <p class="mt-3 fst-italic" style="color: #888;">No hay atributos adicionales.</p>
+        }
+    </div>
+</div>
